@@ -84,12 +84,12 @@ jobs:
           echo "설정이 모두 있습니다. 올릴 커밋 : $DEPLOY_SHA"
 
       # 이 뒤에 git push 같은 단계가 없다 — 토큰을 .git/config 에 남기지 않는다
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.DEPLOY_SHA }}
           persist-credentials: false
 
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -106,7 +106,7 @@ jobs:
       # 자격(임시 키)은 빌드가 끝난 뒤에 받는다 — npm ci · 빌드 단계의 환경에는 AWS 키가 없다.
       # 업로드는 1분 남짓이라 15분(최소)이면 남는다
       - name: AWS 역할 받기(OIDC)
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ap-northeast-2
